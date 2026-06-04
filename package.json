@@ -1,0 +1,14 @@
+{
+  "name": "dawn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tailwind CSS build pipeline for the Dawn Shopify theme.",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/kik-theme.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/kik-theme.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

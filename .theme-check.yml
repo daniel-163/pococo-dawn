@@ -2,3 +2,9 @@ MatchingTranslations:
   enabled: false
 TemplateLength:
   enabled: false
+
+ignore:
+  - "**/*.tmp.*"
+  - "**/*.tmp"
+  - "node_modules/**"
+  - "src/**"

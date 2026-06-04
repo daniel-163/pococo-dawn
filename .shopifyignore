@@ -1,0 +1,11 @@
+# Atomic-write temp files from editors / CLI tools
+*.tmp
+*.tmp.*
+**/*.tmp
+**/*.tmp.*
+
+# Node tooling — source lives in src/, build output in assets/tailwind.css
+node_modules/
+src/
+package.json
+package-lock.json
