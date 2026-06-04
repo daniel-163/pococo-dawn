@@ -1,7 +1,7 @@
-@layer theme, base, components, utilities;
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap");
 
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
 
 @source "../layout";
 @source "../sections";
@@ -36,8 +36,8 @@
   --kik-color-text-tertiary: #616568;
 
   /* font */
-  --kik-text-font-body: "Funnel Sans", sans-serif;
-  --kik-text-font-heading: "Satoshi", sans-serif;
+  --kik-text-font-body: "Poppins", sans-serif;
+  --kik-text-font-heading: "Poppins", sans-serif;
 
   /* radius (mobile) */
   --kik-radius-none: 0px;

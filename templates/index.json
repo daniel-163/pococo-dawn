@@ -1,5 +1,43 @@
 {
   "sections": {
+    "why_pococo": {
+      "type": "kik-why-pococo",
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "heading": "No App. No Phone. No Bedtime Scrolling.",
+            "text": "Control everything with three simple buttons — power, rotate, and timer. No Wi-Fi, no setup, no notifications."
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "heading": "Create a Softer Way to Unwind",
+            "text": "Fill your ceiling and walls with slow-moving celestial scenes that help your room feel quieter and more peaceful."
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "heading": "Realistic Stars, Not Laser Dots",
+            "text": "Pococo uses projection discs with detailed cosmic scenes, giving your room a more immersive night-sky experience."
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "heading": "Soft Light That Won't Take Over the Room",
+            "text": "Gentle, indirect projection creates ambiance without harsh brightness, making it easier to relax before sleep."
+          }
+        }
+      },
+      "block_order": ["card-1", "card-2", "card-3", "card-4"],
+      "settings": {
+        "heading": "Why Pococo Feels Different at Night",
+        "subheading": "Designed to help you create a calmer room, reduce screen time, and ease into rest."
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -200,6 +238,7 @@
     }
   },
   "order": [
+    "why_pococo",
     "image_banner",
     "rich_text",
     "featured_collection",

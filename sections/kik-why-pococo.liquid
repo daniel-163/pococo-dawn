@@ -1,0 +1,157 @@
+{%- liquid
+  assign heading = section.settings.heading
+  assign subheading = section.settings.subheading
+-%}
+
+<div class="bg-page px-page-default py-section-lg">
+  <div class="max-w-[1600px] mx-auto flex flex-col gap-xl items-center">
+    {%- if heading != blank or subheading != blank -%}
+      <div class="flex flex-col gap-md items-center text-center w-full max-w-[592px]">
+        {%- if heading != blank -%}
+          <h2 class="font-heading font-bold text-h2 text-primary leading-[1.2] tracking-[-1px] m-0">
+            {{ heading }}
+          </h2>
+        {%- endif -%}
+        {%- if subheading != blank -%}
+          <p class="font-body text-body-md text-tertiary leading-[1.5] m-0">
+            {{ subheading }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="w-full flex flex-col md:flex-row gap-xl items-stretch">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'card' -%}
+            <div
+              class="flex-1 min-w-0 bg-surface rounded-md p-lg flex flex-col gap-lg"
+              {{ block.shopify_attributes }}
+            >
+              <div class="w-full aspect-[296/187] rounded-md overflow-hidden bg-alt-2">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 800
+                    | image_tag:
+                      class: 'w-full h-full object-cover',
+                      widths: '344, 688, 800, 1100',
+                      sizes: '(min-width: 768px) calc((100vw - 128px - 96px) / 4), calc(100vw - 32px)',
+                      loading: 'lazy'
+                  }}
+                {%- elsif forloop.index <= 4 -%}
+                  {%- assign fallback_file = 'kik-why-pococo-' | append: forloop.index | append: '.png' -%}
+                  <img
+                    src="{{ fallback_file | asset_url }}"
+                    alt=""
+                    width="296"
+                    height="187"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+                {%- endif -%}
+              </div>
+
+              <div class="flex flex-col gap-8">
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="font-heading font-bold text-h5 text-primary leading-[1.2] tracking-[-1px] m-0">
+                    {{ block.settings.heading }}
+                  </h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <p class="font-body text-body-md text-tertiary leading-[1.5] m-0">
+                    {{ block.settings.text }}
+                  </p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Why Pococo",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Pococo Feels Different at Night"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Designed to help you create a calmer room, reduce screen time, and ease into rest."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Card heading",
+          "default": "Feature heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card text",
+          "default": "Describe the feature in one or two sentences."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Pococo",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "heading": "No App. No Phone. No Bedtime Scrolling.",
+            "text": "Control everything with three simple buttons — power, rotate, and timer. No Wi-Fi, no setup, no notifications."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Create a Softer Way to Unwind",
+            "text": "Fill your ceiling and walls with slow-moving celestial scenes that help your room feel quieter and more peaceful."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Realistic Stars, Not Laser Dots",
+            "text": "Pococo uses projection discs with detailed cosmic scenes, giving your room a more immersive night-sky experience."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Soft Light That Won't Take Over the Room",
+            "text": "Gentle, indirect projection creates ambiance without harsh brightness, making it easier to relax before sleep."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
